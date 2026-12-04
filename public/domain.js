@@ -98,6 +98,7 @@ export const TOOL_SITE = {
     "OpenCode Go": "https://opencode.ai",
     "MiniMax Code": "https://agent.minimaxi.com",
     Qoder: "https://qoder.com",
+    CatPaw: "https://catpaw.meituan.com",
     OpenRouter: "https://openrouter.ai",
     "SuperGrok Heavy": "https://x.ai",
 };
@@ -118,6 +119,7 @@ export const AGENT_SITE = {
     "MiniMax Code": "https://agent.minimaxi.com",
     "Kimi Code": "https://www.kimi.com",
     Qoder: "https://qoder.com",
+    CatPaw: "https://catpaw.meituan.com",
 };
 export const THINK_RANK = {
     关闭: 0, off: 0,
@@ -129,8 +131,8 @@ export const THINK_RANK = {
     ultra: 8,
 };
 export const OPTS = {
-    agent: ["Pi", "Codex", "OpenCode", "Claude Code", "Codebuddy", "ZCode", "TraeCode", "TraeWork", "WorkBuddy", "Gemini CLI", "Antigravity", "Grok Build", "MiniMax Code", "Kimi Code", "Qoder", ""],
-    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "TraeCode", "TraeWork", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "cursor", "antigravity", "gemini-cli", "SuperGrok Heavy", ""],
+    agent: ["Pi", "Codex", "OpenCode", "Claude Code", "Codebuddy", "ZCode", "TraeCode", "TraeWork", "WorkBuddy", "Gemini CLI", "Antigravity", "Grok Build", "MiniMax Code", "Kimi Code", "Qoder", "CatPaw", ""],
+    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "TraeCode", "TraeWork", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "CatPaw", "cursor", "antigravity", "kiro", "gemini-cli", "SuperGrok Heavy", ""],
     badge: ["", ...new Set([...Object.keys(BADGE_SITE), ...Object.keys(AGENT_SITE), ...Object.keys(TOOL_SITE)])],
     think: ["关闭", "默认", "开启", "low", "medium", "high", "高", "极高", "最高", "max", "xhigh", "ultra", ""],
 };

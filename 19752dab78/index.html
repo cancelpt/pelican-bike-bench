@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹈鹕的滨海骑行</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203f3e;
+      --paper: #fff8e9;
+      --coral: #e66d47;
+      --mint: #8fc8bb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(143, 200, 187, .2), transparent 28%),
+        radial-gradient(circle at 88% 86%, rgba(230, 109, 71, .14), transparent 30%),
+        #102f30;
+      font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+
+    .scene-shell {
+      width: min(1180px, 100%);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .24);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .28);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 30px 20px;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: #b45b40;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .22em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .motion-toggle {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid #d7ddcf;
+      border-radius: 999px;
+      color: var(--ink);
+      background: #fffdf5;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .motion-toggle:hover { transform: translateY(-2px); background: #f3f5e9; }
+    .motion-toggle:focus-visible { outline: 3px solid rgba(230, 109, 71, .4); outline-offset: 3px; }
+    .motion-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+    .play-icon { display: none; }
+    body.is-paused .pause-icon { display: none; }
+    body.is-paused .play-icon { display: block; }
+
+    .illustration {
+      position: relative;
+      margin: 0 12px 12px;
+      overflow: hidden;
+      border-radius: 19px;
+      background: #f5d8a7;
+    }
+
+    .scene {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .caption {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      left: 22px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(32, 63, 62, .76);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      pointer-events: none;
+    }
+
+    .caption-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+      box-shadow: 0 0 0 4px rgba(230, 109, 71, .14);
+    }
+
+    .speed {
+      margin-left: auto;
+      padding: 6px 10px;
+      border: 1px solid rgba(32, 63, 62, .16);
+      border-radius: 999px;
+      background: rgba(255, 248, 233, .38);
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+
+    /* SVG 动画：车轮、踩踏与车身节奏统一为 1.2 秒。 */
+    .wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheel-spin 1.2s linear infinite;
+    }
+
+    .crank {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheel-spin 1.2s linear infinite;
+    }
+
+    .rider { animation: rider-bob .6s ease-in-out infinite; }
+
+    .head {
+      transform-origin: 592px 181px;
+      animation: head-bob 1.2s ease-in-out infinite;
+    }
+
+    .front-wing {
+      transform-origin: 577px 246px;
+      animation: wing-balance 1.2s ease-in-out infinite;
+    }
+
+    .cloud-track { animation: cloud-drift 48s linear infinite; }
+    .wave-flow { animation: wave-drift 8s linear infinite; }
+    .wave-flow-slow { animation: wave-drift 13s linear infinite reverse; }
+    .road-track { animation: road-move 1.2s linear infinite; }
+
+    .sun-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wheel-spin 36s linear infinite;
+    }
+
+    .birds { animation: birds-float 4s ease-in-out infinite; }
+
+    .grass {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: grass-sway 2.4s ease-in-out infinite alternate;
+    }
+
+    .grass-late { animation-delay: -1.2s; }
+
+    body.is-paused .scene *,
+    body.is-paused .scene {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes wheel-spin { to { transform: rotate(360deg); } }
+    @keyframes rider-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @keyframes head-bob { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(1.5deg); } }
+    @keyframes wing-balance { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-2deg); } }
+    @keyframes cloud-drift { to { transform: translateX(-1200px); } }
+    @keyframes wave-drift { to { transform: translateX(-600px); } }
+    @keyframes road-move { to { transform: translateX(-240px); } }
+    @keyframes birds-float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-16px, -8px); } }
+    @keyframes grass-sway { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .scene-shell { border-radius: 20px; }
+      .topbar { padding: 18px 18px 15px; }
+      .motion-toggle { width: 42px; padding: 0; justify-content: center; }
+      .motion-toggle span { display: none; }
+      .illustration { margin: 0 7px 7px; border-radius: 14px; }
+      .scene { min-height: 330px; object-fit: cover; }
+      .caption { right: 12px; bottom: 10px; left: 12px; }
+      .caption-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="scene-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">COASTAL CRUISE · NO. 02</p>
+        <h1>鹈鹕的滨海骑行</h1>
+      </div>
+      <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false" aria-label="暂停动画">
+        <svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+        <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5c0-.8.9-1.3 1.6-.9l8 5.5c.6.4.6 1.4 0 1.8l-8 5.5c-.7.5-1.6-.1-1.6-.9z"/></svg>
+        <span>暂停骑行</span>
+      </button>
+    </header>
+
+    <section class="illustration" aria-label="一只鹈鹕在滨海公路上骑自行车的循环动画">
+      <svg class="scene" id="scene" viewBox="0 0 1200 680" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sceneTitle sceneDesc">
+        <title id="sceneTitle">鹈鹕的滨海骑行</title>
+        <desc id="sceneDesc">一只白色鹈鹕踩着珊瑚红色自行车，双轮转动，双脚交替踩踏。背景有太阳、云朵、海鸥、海浪和向后移动的公路。</desc>
+
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7cf9f"/>
+            <stop offset=".58" stop-color="#f8e5bf"/>
+            <stop offset="1" stop-color="#f8edd2"/>
+          </linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#79b8b2"/>
+            <stop offset="1" stop-color="#3f8887"/>
+          </linearGradient>
+          <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c9bda2"/>
+            <stop offset="1" stop-color="#b4a78d"/>
+          </linearGradient>
+          <linearGradient id="bodyFeather" x1=".2" y1="0" x2=".8" y2="1">
+            <stop offset="0" stop-color="#fffdf0"/>
+            <stop offset="1" stop-color="#e5e5d4"/>
+          </linearGradient>
+          <linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3bd69"/>
+            <stop offset="1" stop-color="#df914c"/>
+          </linearGradient>
+          <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8"/>
+          </filter>
+          <filter id="sunGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="16"/>
+          </filter>
+
+          <g id="cloudShape" fill="#fff9e9">
+            <path d="M0 29c0-12 10-22 23-22 5 0 10 2 14 5C43-3 57-10 72-6c13 3 22 13 24 26 4-2 9-3 14-3 12 0 22 9 22 21H0z"/>
+          </g>
+
+          <g id="waveSegment" fill="none" stroke="#d5eee0" stroke-width="3" stroke-linecap="round">
+            <path d="M0 0q30-13 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0"/>
+            <path d="M55 25q25-9 50 0t50 0M280 25q25-9 50 0t50 0M475 25q25-9 50 0" opacity=".55"/>
+          </g>
+
+          <g id="wheelDesign">
+            <circle r="94" fill="#f7e8c9" fill-opacity=".08" stroke="#203f3e" stroke-width="10"/>
+            <circle r="84" fill="none" stroke="#f8efd9" stroke-width="4"/>
+            <g stroke="#6c8c86" stroke-width="2" opacity=".78">
+              <line x1="0" y1="-82" x2="0" y2="82"/>
+              <line x1="-82" y1="0" x2="82" y2="0"/>
+              <line x1="-58" y1="-58" x2="58" y2="58"/>
+              <line x1="58" y1="-58" x2="-58" y2="58"/>
+              <line x1="-31" y1="-76" x2="31" y2="76"/>
+              <line x1="31" y1="-76" x2="-31" y2="76"/>
+              <line x1="-76" y1="-31" x2="76" y2="31"/>
+              <line x1="76" y1="-31" x2="-76" y2="31"/>
+            </g>
+            <rect x="-4" y="-72" width="8" height="17" rx="4" fill="#e66d47"/>
+            <circle r="11" fill="#f5ba64" stroke="#203f3e" stroke-width="4"/>
+            <circle r="3.5" fill="#203f3e"/>
+          </g>
+
+          <g id="footShape">
+            <path d="M-18-6H10l18 8-15 5-9 9-7-9-20 3z" fill="#e7a052" stroke="#203f3e" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M3 1l1 11M11 2l5 6" fill="none" stroke="#bd753f" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <!-- 天空与远景 -->
+        <rect width="1200" height="680" fill="url(#sky)"/>
+        <circle cx="965" cy="128" r="78" fill="#f4b45e" opacity=".22" filter="url(#sunGlow)"/>
+        <g class="sun-rays" stroke="#d9904c" stroke-width="3" stroke-linecap="round" opacity=".55">
+          <line x1="965" y1="46" x2="965" y2="30"/>
+          <line x1="965" y1="226" x2="965" y2="210"/>
+          <line x1="883" y1="128" x2="867" y2="128"/>
+          <line x1="1063" y1="128" x2="1047" y2="128"/>
+          <line x1="907" y1="70" x2="896" y2="59"/>
+          <line x1="1034" y1="197" x2="1023" y2="186"/>
+          <line x1="1023" y1="70" x2="1034" y2="59"/>
+          <line x1="896" y1="197" x2="907" y2="186"/>
+        </g>
+        <circle cx="965" cy="128" r="55" fill="#f6b85f"/>
+        <circle cx="949" cy="110" r="35" fill="#ffd482" opacity=".42"/>
+
+        <g class="cloud-track" opacity=".8">
+          <use href="#cloudShape" transform="translate(140 104) scale(.85)"/>
+          <use href="#cloudShape" transform="translate(650 68) scale(.58)"/>
+          <use href="#cloudShape" transform="translate(1060 220) scale(.45)"/>
+          <use href="#cloudShape" transform="translate(1340 104) scale(.85)"/>
+          <use href="#cloudShape" transform="translate(1850 68) scale(.58)"/>
+          <use href="#cloudShape" transform="translate(2260 220) scale(.45)"/>
+        </g>
+
+        <g class="birds" fill="none" stroke="#496f69" stroke-width="3" stroke-linecap="round" opacity=".75">
+          <path d="M820 185q10-11 20 0 10-11 20 0"/>
+          <path d="M865 216q7-8 14 0 7-8 14 0"/>
+          <path d="M787 222q6-7 12 0 6-7 12 0"/>
+        </g>
+
+        <path d="M0 346L0 311 88 275 153 307 245 236 328 299 407 261 510 333 604 283 720 337 812 300 930 339 1045 284 1200 327 1200 380Z" fill="#8ca998" opacity=".52"/>
+        <path d="M0 355L0 330 123 302 212 336 318 293 418 335 550 306 686 347 811 313 938 342 1072 309 1200 335 1200 381Z" fill="#6e9589" opacity=".58"/>
+
+        <!-- 海面 -->
+        <rect y="346" width="1200" height="188" fill="url(#sea)"/>
+        <path d="M0 349H1200" stroke="#e8efd8" stroke-width="4" opacity=".7"/>
+        <g class="wave-flow-slow" opacity=".42">
+          <g transform="translate(0 386)">
+            <use href="#waveSegment"/><use href="#waveSegment" x="600"/><use href="#waveSegment" x="1200"/><use href="#waveSegment" x="1800"/>
+          </g>
+        </g>
+        <g class="wave-flow" opacity=".7">
+          <g transform="translate(0 444)">
+            <use href="#waveSegment"/><use href="#waveSegment" x="600"/><use href="#waveSegment" x="1200"/><use href="#waveSegment" x="1800"/>
+          </g>
+        </g>
+        <path d="M0 506c177-24 290 22 451 3 177-21 292-2 413 8 139 12 228-16 336-8v42H0z" fill="#e9d4aa"/>
+        <path d="M0 510c155-17 284 20 437 7 191-17 291 5 428 10 144 6 234-18 335-12" fill="none" stroke="#fff2d4" stroke-width="7" opacity=".85"/>
+
+        <!-- 路旁细节 -->
+        <g transform="translate(1025 354)">
+          <path d="M0 48v139" stroke="#315957" stroke-width="8"/>
+          <path d="M-57 0H57l12 15-12 45H-57L-69 15z" fill="#f8edd2" stroke="#315957" stroke-width="4"/>
+          <text x="0" y="24" text-anchor="middle" fill="#315957" font-family="system-ui, sans-serif" font-size="13" font-weight="800" letter-spacing="2">COAST</text>
+          <text x="0" y="46" text-anchor="middle" fill="#d6754e" font-family="system-ui, sans-serif" font-size="18" font-weight="900">05 →</text>
+        </g>
+
+        <g transform="translate(117 490)">
+          <g class="grass" fill="none" stroke="#4c7867" stroke-width="6" stroke-linecap="round">
+            <path d="M0 26Q-8 0-28-13M0 26Q2-7 17-30M0 26Q18 4 36-2M0 26Q-19 11-40 12"/>
+          </g>
+        </g>
+        <g transform="translate(1120 499)">
+          <g class="grass grass-late" fill="none" stroke="#4c7867" stroke-width="6" stroke-linecap="round">
+            <path d="M0 26Q-8 0-28-13M0 26Q2-7 17-30M0 26Q18 4 36-2M0 26Q-19 11-40 12"/>
+          </g>
+        </g>
+        <g fill="#b56749" opacity=".85">
+          <circle cx="91" cy="469" r="5"/><circle cx="133" cy="458" r="5"/><circle cx="1143" cy="465" r="5"/>
+        </g>
+
+        <!-- 公路 -->
+        <path d="M0 548c246-16 425-8 612 2 219 12 387-12 588-3v133H0z" fill="url(#road)"/>
+        <path d="M0 548c246-16 425-8 612 2 219 12 387-12 588-3" fill="none" stroke="#fff0ce" stroke-width="7"/>
+        <g class="road-track" fill="#f8e9c9" opacity=".85">
+          <rect x="-220" y="647" width="108" height="7" rx="3.5"/>
+          <rect x="20" y="647" width="108" height="7" rx="3.5"/>
+          <rect x="260" y="647" width="108" height="7" rx="3.5"/>
+          <rect x="500" y="647" width="108" height="7" rx="3.5"/>
+          <rect x="740" y="647" width="108" height="7" rx="3.5"/>
+          <rect x="980" y="647" width="108" height="7" rx="3.5"/>
+          <rect x="1220" y="647" width="108" height="7" rx="3.5"/>
+          <rect x="1460" y="647" width="108" height="7" rx="3.5"/>
+        </g>
+        <g fill="#877e6d" opacity=".45">
+          <ellipse cx="100" cy="603" rx="7" ry="3"/><ellipse cx="1090" cy="589" rx="8" ry="3"/>
+          <ellipse cx="930" cy="627" rx="5" ry="2"/><ellipse cx="260" cy="625" rx="5" ry="2"/>
+        </g>
+
+        <!-- 自行车与骑手 -->
+        <ellipse cx="592" cy="622" rx="282" ry="15" fill="#284643" opacity=".2" filter="url(#softShadow)"/>
+
+        <g aria-label="转动的车轮">
+          <g transform="translate(400 525)"><g class="wheel"><use href="#wheelDesign"/></g></g>
+          <g transform="translate(790 525)"><g class="wheel"><use href="#wheelDesign"/></g></g>
+        </g>
+
+        <!-- 车架深色描边与珊瑚色主管 -->
+        <path d="M400 525L505 390 575 525 400 525M505 390l193 15-123 120M698 405l92 120M698 405l22-55 40-5" fill="none" stroke="#203f3e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M400 525L505 390 575 525 400 525M505 390l193 15-123 120M698 405l92 120M698 405l22-55 40-5" fill="none" stroke="#e66d47" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M720 350q25-13 51-3" fill="none" stroke="#203f3e" stroke-width="8" stroke-linecap="round"/>
+        <path d="M757 339v20" stroke="#203f3e" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="747" cy="329" r="10" fill="#f5bd60" stroke="#203f3e" stroke-width="3"/>
+        <path d="M474 383h66" stroke="#203f3e" stroke-width="13" stroke-linecap="round"/>
+        <path d="M400 525h175" stroke="#7e654e" stroke-width="3" opacity=".8"/>
+        <circle cx="575" cy="525" r="29" fill="#c7b58f" stroke="#203f3e" stroke-width="5"/>
+        <circle cx="575" cy="525" r="19" fill="none" stroke="#f8e5b9" stroke-width="3" stroke-dasharray="4 4"/>
+
+        <!-- 后侧腿，和前侧腿错开半圈 -->
+        <path d="M505 350Q530 430 541 525" fill="none" stroke="#c48748" stroke-width="19" stroke-linecap="round">
+          <animate attributeName="d" dur="1.2s" repeatCount="indefinite" calcMode="linear"
+            values="M505 350Q500 430 609 525;M505 350Q540 440 575 559;M505 350Q530 430 541 525;M505 350Q490 420 575 491;M505 350Q500 430 609 525"/>
+        </path>
+
+        <!-- 鹈鹕身体、颈部和头部 -->
+        <g class="rider">
+          <path d="M476 274l-86-28 41 51-52 10 83 36z" fill="#d6ddce" stroke="#203f3e" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M474 350c-34-31-38-86-8-124 34-43 99-46 139-10 41 36 44 99 10 139-32 38-101 38-141-5z" fill="url(#bodyFeather)" stroke="#203f3e" stroke-width="5"/>
+          <path d="M483 331c25 24 63 33 96 20" fill="none" stroke="#c5cdbf" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- 远侧翅膀也搭向车把 -->
+          <path d="M554 237c47 11 70 53 104 77l65 30c-6 15-20 20-36 12l-70-29c-43-18-66-48-75-78z" fill="#ccd4c7" stroke="#203f3e" stroke-width="5" stroke-linejoin="round"/>
+
+          <!-- 颈部用双线营造柔和轮廓 -->
+          <path d="M565 252c44-42 4-83 42-120" fill="none" stroke="#203f3e" stroke-width="70" stroke-linecap="round"/>
+          <path d="M565 252c44-42 4-83 42-120" fill="none" stroke="url(#bodyFeather)" stroke-width="61" stroke-linecap="round"/>
+
+          <g class="head">
+            <path d="M599 87l-10-25 23 17 2-29 14 27 14-22 2 31z" fill="#f5f1dd" stroke="#203f3e" stroke-width="4" stroke-linejoin="round"/>
+            <ellipse cx="626" cy="116" rx="51" ry="45" fill="#fffbed" stroke="#203f3e" stroke-width="5"/>
+            <path d="M657 105c71-5 142 5 207 29-67 14-137 15-205 3z" fill="#efad57" stroke="#203f3e" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M659 134c62 18 132 19 202 1-23 47-78 75-129 57-41-13-65-30-73-58z" fill="url(#pouch)" stroke="#203f3e" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M690 151c40 13 83 13 125 3" fill="none" stroke="#cf8246" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <path d="M842 128l22 6-20 10z" fill="#c77b44"/>
+            <circle cx="641" cy="105" r="11" fill="#fffdf4" stroke="#203f3e" stroke-width="3"/>
+            <circle cx="644" cy="105" r="4.5" fill="#203f3e"/>
+            <circle cx="646" cy="102" r="1.5" fill="#fffdf4"/>
+            <path d="M626 89q16-8 29 2" fill="none" stroke="#203f3e" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="671" cy="118" r="3" fill="#9e643c"/>
+          </g>
+
+          <!-- 近侧翅膀与羽毛 -->
+          <g class="front-wing">
+            <path d="M573 237c45 8 65 48 101 76l65 32c-3 15-19 23-36 15l-72-29c-42-17-64-49-72-80z" fill="#e2e5d7" stroke="#203f3e" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M601 269c15 27 40 44 70 57M621 259c15 27 38 42 65 56" fill="none" stroke="#aebbad" stroke-width="4" stroke-linecap="round"/>
+            <path d="M686 332l-12 20M700 338l-10 19M715 342l-7 16" stroke="#aebbad" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- 前侧腿随脚踏做圆周运动 -->
+        <path d="M540 352Q570 430 609 525" fill="none" stroke="#e2a052" stroke-width="20" stroke-linecap="round">
+          <animate attributeName="d" dur="1.2s" repeatCount="indefinite" calcMode="linear"
+            values="M540 352Q570 430 609 525;M540 352Q585 433 575 559;M540 352Q540 445 541 525;M540 352Q500 420 575 491;M540 352Q570 430 609 525"/>
+        </path>
+
+        <!-- 曲柄 -->
+        <g transform="translate(575 525)">
+          <g class="crank">
+            <path d="M-34 0H34" stroke="#203f3e" stroke-width="7" stroke-linecap="round"/>
+            <rect x="25" y="-5" width="27" height="10" rx="4" fill="#203f3e"/>
+            <rect x="-52" y="-5" width="27" height="10" rx="4" fill="#203f3e"/>
+            <circle r="7" fill="#f5bd60" stroke="#203f3e" stroke-width="3"/>
+          </g>
+        </g>
+
+        <!-- 蹼足始终朝向车头，位置与曲柄同步 -->
+        <g transform="translate(575 525)">
+          <g opacity=".9">
+            <animateTransform attributeName="transform" type="translate" dur="1.2s" begin="-0.6s" repeatCount="indefinite" calcMode="linear"
+              values="34 0;0 34;-34 0;0 -34;34 0"/>
+            <use href="#footShape"/>
+          </g>
+        </g>
+        <g transform="translate(575 525)">
+          <g>
+            <animateTransform attributeName="transform" type="translate" dur="1.2s" repeatCount="indefinite" calcMode="linear"
+              values="34 0;0 34;-34 0;0 -34;34 0"/>
+            <use href="#footShape"/>
+          </g>
+        </g>
+
+        <!-- 前景小草增强层次 -->
+        <g transform="translate(36 618)">
+          <g class="grass grass-late" fill="none" stroke="#526f5d" stroke-width="6" stroke-linecap="round">
+            <path d="M0 34Q-2 4-17-15M0 34Q12 4 30-7M0 34Q-20 15-37 17"/>
+          </g>
+        </g>
+        <g transform="translate(1154 618)">
+          <g class="grass" fill="none" stroke="#526f5d" stroke-width="6" stroke-linecap="round">
+            <path d="M0 34Q-2 4-17-15M0 34Q12 4 30-7M0 34Q-20 15-37 17"/>
+          </g>
+        </g>
+      </svg>
+
+      <div class="caption" aria-hidden="true">
+        <span class="caption-dot"></span>
+        <span class="caption-text">沿着海风，慢慢向前</span>
+        <span class="speed">18 KM/H</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const scene = document.getElementById('scene');
+    const toggle = document.getElementById('motionToggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = false;
+
+    function setPaused(nextPaused) {
+      paused = nextPaused;
+      document.body.classList.toggle('is-paused', paused);
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', paused ? '继续动画' : '暂停动画');
+      toggle.querySelector('span').textContent = paused ? '继续骑行' : '暂停骑行';
+
+      // 同时暂停 SVG SMIL（双腿与蹼足）和 CSS 动画。
+      if (paused) scene.pauseAnimations();
+      else scene.unpauseAnimations();
+    }
+
+    toggle.addEventListener('click', () => setPaused(!paused));
+    reducedMotion.addEventListener('change', event => setPaused(event.matches));
+    if (reducedMotion.matches) setPaused(true);
+  </script>
+</body>
+</html>
