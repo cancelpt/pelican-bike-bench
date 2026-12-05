@@ -20,6 +20,7 @@ export const SITE = {
     flint: "https://opencode.ai",
     nemotron: "https://build.nvidia.com",
     baidu: "https://ernie.baidu.com",
+    xing: "https://www.teleai.com.cn",
 };
 export const DISPLAY = {
     "deepseek-v4flash": "deepseek-v4-flash",
@@ -34,7 +35,7 @@ export const FAM_LAB = {
     deepseek: "DeepSeek", kimi: "Moonshot", seed: "ByteDance", grok: "xAI", hy: "Tencent",
     longcat: "LongCat", minimax: "MiniMax", mimo: "MiMo", muse: "Meta", step: "StepFun",
     space: "Stealth", beam: "Reflection AI", pickle: "Big Pickle", flint: "Flint", nemotron: "NVIDIA",
-    baidu: "百度",
+    baidu: "百度", xing: "中国电信",
 };
 export const famOf = (model) => {
     const m = String(model).toLowerCase();
@@ -48,6 +49,7 @@ export const famOf = (model) => {
         ["step", "step"], ["space", "space"], ["beam", "beam"],
         ["big-pickle", "pickle"], ["pickle", "pickle"], ["flint", "flint"], ["nemotron", "nemotron"],
         ["ernie", "baidu"], ["baidu", "baidu"],
+        ["xing", "xing"], ["telechat", "xing"],
     ];
     for (const [pre, fam] of rules)
         if (m.startsWith(pre))
@@ -59,7 +61,7 @@ export const DEF_BADGE = {
     deepseek: "DeepSeek", kimi: "Moonshot", seed: "Volcengine", grok: "xAI", hy: "Tencent",
     longcat: "LongCat", minimax: "MiniMax", mimo: "MiMo", muse: "Meta", step: "StepFun",
     beam: "Reflection AI", pickle: "Big Pickle", flint: "Flint", nemotron: "NVIDIA",
-    baidu: "百度",
+    baidu: "百度", xing: "天翼AI开放平台",
 };
 export const BADGE_SITE = {
     OpenAI: "https://openai.com",
@@ -82,6 +84,7 @@ export const BADGE_SITE = {
     Flint: "https://opencode.ai",
     NVIDIA: "https://build.nvidia.com",
     百度: "https://ernie.baidu.com",
+    "天翼AI开放平台": "https://console.teleai.com.cn",
 };
 export const TOOL_SITE = {
     "Claude Code": "https://claude.com/",
@@ -101,6 +104,7 @@ export const TOOL_SITE = {
     CatPaw: "https://catpaw.meituan.com",
     OpenRouter: "https://openrouter.ai",
     "SuperGrok Heavy": "https://x.ai",
+    "天翼AI开放平台": "https://console.teleai.com.cn",
 };
 export const AGENT_SITE = {
     "Claude Code": "https://claude.com/",
@@ -132,7 +136,7 @@ export const THINK_RANK = {
 };
 export const OPTS = {
     agent: ["Pi", "Codex", "OpenCode", "Claude Code", "Codebuddy", "ZCode", "TraeCode", "TraeWork", "WorkBuddy", "Gemini CLI", "Antigravity", "Grok Build", "MiniMax Code", "Kimi Code", "Qoder", "CatPaw", ""],
-    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "TraeCode", "TraeWork", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "CatPaw", "cursor", "antigravity", "kiro", "gemini-cli", "SuperGrok Heavy", ""],
+    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "TraeCode", "TraeWork", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "CatPaw", "cursor", "antigravity", "kiro", "gemini-cli", "SuperGrok Heavy", "天翼AI开放平台", ""],
     badge: ["", ...new Set([...Object.keys(BADGE_SITE), ...Object.keys(AGENT_SITE), ...Object.keys(TOOL_SITE)])],
     think: ["关闭", "默认", "开启", "low", "medium", "high", "高", "极高", "最高", "max", "xhigh", "ultra", ""],
 };
