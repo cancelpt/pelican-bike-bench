@@ -14,13 +14,14 @@ export const SITE = {
     mimo: "https://mimo.mi.com/",
     muse: "https://ai.meta.com",
     step: "https://www.stepfun.com",
-    space: "https://openrouter.ai/stealth",
+    space: "",
     beam: "https://reflection.ai",
     pickle: "https://opencode.ai",
     flint: "https://opencode.ai",
     nemotron: "https://build.nvidia.com",
     baidu: "https://ernie.baidu.com",
     xing: "https://www.teleai.com.cn",
+    pangu: "https://www.huaweicloud.com",
 };
 export const DISPLAY = {
     "deepseek-v4flash": "deepseek-v4-flash",
@@ -35,7 +36,7 @@ export const FAM_LAB = {
     deepseek: "DeepSeek", kimi: "Moonshot", seed: "ByteDance", grok: "xAI", hy: "Tencent",
     longcat: "LongCat", minimax: "MiniMax", mimo: "MiMo", muse: "Meta", step: "StepFun",
     space: "Stealth", beam: "Reflection AI", pickle: "Big Pickle", flint: "Flint", nemotron: "NVIDIA",
-    baidu: "百度", xing: "中国电信",
+    baidu: "百度", xing: "中国电信", pangu: "华为",
 };
 export const famOf = (model) => {
     const m = String(model).toLowerCase();
@@ -50,6 +51,7 @@ export const famOf = (model) => {
         ["big-pickle", "pickle"], ["pickle", "pickle"], ["flint", "flint"], ["nemotron", "nemotron"],
         ["ernie", "baidu"], ["baidu", "baidu"],
         ["xing", "xing"], ["telechat", "xing"],
+        ["openpangu", "pangu"], ["pangu", "pangu"],
     ];
     for (const [pre, fam] of rules)
         if (m.startsWith(pre))
@@ -61,7 +63,7 @@ export const DEF_BADGE = {
     deepseek: "DeepSeek", kimi: "Moonshot", seed: "Volcengine", grok: "xAI", hy: "Tencent",
     longcat: "LongCat", minimax: "MiniMax", mimo: "MiMo", muse: "Meta", step: "StepFun",
     beam: "Reflection AI", pickle: "Big Pickle", flint: "Flint", nemotron: "NVIDIA",
-    baidu: "百度", xing: "天翼AI开放平台",
+    baidu: "百度", xing: "天翼AI开放平台", pangu: "华为云",
 };
 export const BADGE_SITE = {
     OpenAI: "https://openai.com",
@@ -85,6 +87,7 @@ export const BADGE_SITE = {
     NVIDIA: "https://build.nvidia.com",
     百度: "https://ernie.baidu.com",
     "天翼AI开放平台": "https://console.teleai.com.cn",
+    "华为云": "https://www.huaweicloud.com",
 };
 export const TOOL_SITE = {
     "Claude Code": "https://claude.com/",
@@ -93,6 +96,7 @@ export const TOOL_SITE = {
     kiro: "https://kiro.dev",
     CodeBuddy: "https://www.codebuddy.ai",
     WorkBuddy: "https://www.workbuddy.ai",
+    Trae: "https://www.trae.com.cn",
     TraeCode: "https://www.trae.com.cn",
     TraeWork: "https://www.trae.ai",
     ZCode: "https://z.ai",
@@ -102,6 +106,7 @@ export const TOOL_SITE = {
     "MiniMax Code": "https://agent.minimaxi.com",
     Qoder: "https://qoder.com",
     CatPaw: "https://catpaw.meituan.com",
+    CodeArts: "https://codearts.huaweicloud.com",
     OpenRouter: "https://openrouter.ai",
     "SuperGrok Heavy": "https://x.ai",
     "天翼AI开放平台": "https://console.teleai.com.cn",
@@ -114,6 +119,7 @@ export const AGENT_SITE = {
     "Grok Build": "https://x.ai/",
     Codebuddy: "https://www.codebuddy.ai",
     WorkBuddy: "https://www.workbuddy.ai",
+    Trae: "https://www.trae.com.cn/",
     TraeCode: "https://www.trae.com.cn/",
     TraeWork: "https://www.trae.ai/",
     ZCode: "https://z.ai/",
@@ -124,6 +130,7 @@ export const AGENT_SITE = {
     "Kimi Code": "https://www.kimi.com",
     Qoder: "https://qoder.com",
     CatPaw: "https://catpaw.meituan.com",
+    CodeArts: "https://codearts.huaweicloud.com",
 };
 export const THINK_RANK = {
     关闭: 0, off: 0,
@@ -134,20 +141,42 @@ export const THINK_RANK = {
     最高: 7, max: 7,
     ultra: 8,
 };
+export const LEGACY_VALUES = ["TraeCode", "TraeWork"];
 export const OPTS = {
-    agent: ["Pi", "Codex", "OpenCode", "Claude Code", "Codebuddy", "ZCode", "TraeCode", "TraeWork", "WorkBuddy", "Gemini CLI", "Antigravity", "Grok Build", "MiniMax Code", "Kimi Code", "Qoder", "CatPaw", ""],
-    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "TraeCode", "TraeWork", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "CatPaw", "cursor", "antigravity", "kiro", "gemini-cli", "SuperGrok Heavy", "天翼AI开放平台", ""],
+    agent: ["Pi", "Codex", "OpenCode", "Claude Code", "Codebuddy", "ZCode", "Trae", "WorkBuddy", "Gemini CLI", "Antigravity", "Grok Build", "MiniMax Code", "Kimi Code", "Qoder", "CatPaw", "CodeArts", ""],
+    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "Trae", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "CatPaw", "cursor", "antigravity", "kiro", "gemini-cli", "SuperGrok Heavy", "天翼AI开放平台", "华为云MaaS", "CodeArts", "自部署", ""],
     badge: ["", ...new Set([...Object.keys(BADGE_SITE), ...Object.keys(AGENT_SITE), ...Object.keys(TOOL_SITE)])],
     think: ["关闭", "默认", "开启", "low", "medium", "high", "高", "极高", "最高", "max", "xhigh", "ultra", ""],
 };
 export function iconKey(url) {
+    const raw = String(url ?? "");
+    const m = raw.match(/(?:^|\/)public\/icons\/([^/]+)\.png$/);
+    if (m)
+        return m[1];
     try {
-        return new URL(url ?? "").hostname.replace(/^www\./, "").replace(/\./g, "-");
+        return new URL(raw).hostname.replace(/^www\./, "").replace(/\./g, "-");
     }
     catch {
         return "";
     }
 }
+export const FAM_ICON = {
+    space: "unclaimed",
+};
+export const famIcon = (fam, prefix = "/") => {
+    const f = fam;
+    const custom = f ? FAM_ICON[f] : undefined;
+    if (custom)
+        return `${prefix}public/icons/${custom}.png`;
+    return iconFor(f ? SITE[f] : null, prefix);
+};
+export const CHANNEL_ICON = {
+    自部署: "selfhosted",
+};
+export const chanIcon = (channel, prefix = "/") => {
+    const k = channel ? CHANNEL_ICON[channel] : undefined;
+    return k ? `${prefix}public/icons/${k}.png` : "";
+};
 export const iconFor = (url, prefix = "/") => {
     const k = iconKey(url);
     return k ? `${prefix}public/icons/${k}.png` : "";
@@ -163,7 +192,11 @@ export const badgeSiteOf = (name) => BADGE_SITE[name]
     || AGENT_SITE[name]
     || TOOL_SITE[name]
     || "";
-export const toolIco = (channel, family, badge) => badgeSiteOf(badge) || TOOL_SITE[channel] || (family && SITE[family]) || "";
+export const toolIco = (channel, family, badge) => badgeSiteOf(badge)
+    || chanIcon(channel)
+    || TOOL_SITE[channel]
+    || (family && (FAM_ICON[family] ? famIcon(family) : SITE[family]))
+    || "";
 export const effBadge = (r) => r.badge || DEF_BADGE[r.family] || "";
 const RELAY_ALIAS = { "刀": "c" };
 export const maskSite = (s) => {
@@ -181,6 +214,12 @@ export const fmt = (s) => {
     return (m ? m + "分" : "") + x + "秒";
 };
 export const extraLab = (e) => e.replace("由🎸Enderiose提供", "提供人 · 🎸Enderiose");
+export const matchRun = (x, q) => {
+    const hay = [x.model, x.agent, x.channel, x.badge, x.extra, x.note, x.note1, x.think, x.family]
+        .filter(Boolean).join(" ").toLowerCase();
+    const toks = String(q ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+    return toks.length > 0 && toks.every((t) => hay.includes(t));
+};
 export const extraTags = (e) => String(e || "").split(/[;；]/).map((x) => extraLab(x.trim())).filter(Boolean);
 export const parseSecs = (name) => {
     const n = (s) => Number(s);
