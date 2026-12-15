@@ -210,6 +210,11 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ESC_MAP[c]);
 export const fmt = (s) => {
     if (s == null)
         return "--";
+    const h = Math.floor(s / 3600);
+    if (h > 0) {
+        const m = Math.floor((s % 3600) / 60), x = s % 60;
+        return `${h}小时${m}分钟${x}秒`;
+    }
     const m = Math.floor(s / 60), x = s % 60;
     return (m ? m + "分" : "") + x + "秒";
 };
