@@ -96,6 +96,7 @@ export const TOOL_SITE = {
     kiro: "https://kiro.dev",
     CodeBuddy: "https://www.codebuddy.ai",
     WorkBuddy: "https://www.workbuddy.ai",
+    "豆包工作": "https://www.doubao.com/work",
     Trae: "https://www.trae.com.cn",
     TraeCode: "https://www.trae.com.cn",
     TraeWork: "https://www.trae.ai",
@@ -119,6 +120,7 @@ export const AGENT_SITE = {
     "Grok Build": "https://x.ai/",
     Codebuddy: "https://www.codebuddy.ai",
     WorkBuddy: "https://www.workbuddy.ai",
+    "豆包工作": "https://www.doubao.com/work",
     Trae: "https://www.trae.com.cn/",
     TraeCode: "https://www.trae.com.cn/",
     TraeWork: "https://www.trae.ai/",
@@ -143,8 +145,8 @@ export const THINK_RANK = {
 };
 export const LEGACY_VALUES = ["TraeCode", "TraeWork"];
 export const OPTS = {
-    agent: ["Pi", "Codex", "OpenCode", "Claude Code", "Codebuddy", "ZCode", "Trae", "WorkBuddy", "Gemini CLI", "Antigravity", "Grok Build", "MiniMax Code", "Kimi Code", "Qoder", "CatPaw", "CodeArts", ""],
-    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "Trae", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "CatPaw", "cursor", "antigravity", "kiro", "gemini-cli", "SuperGrok Heavy", "天翼AI开放平台", "华为云MaaS", "CodeArts", "自部署", ""],
+    agent: ["Pi", "Codex", "OpenCode", "Claude Code", "Codebuddy", "ZCode", "Trae", "WorkBuddy", "豆包工作", "Gemini CLI", "Antigravity", "Grok Build", "MiniMax Code", "Kimi Code", "Qoder", "CatPaw", "CodeArts", ""],
+    channel: ["官方订阅", "官方API", "OpenRouter", "CodeBuddy", "WorkBuddy", "豆包工作", "Trae", "ZCode", "OpenCode Free", "OpenCode Go", "Qoder", "CatPaw", "cursor", "antigravity", "kiro", "gemini-cli", "SuperGrok Heavy", "天翼AI开放平台", "华为云MaaS", "CodeArts", "自部署", ""],
     badge: ["", ...new Set([...Object.keys(BADGE_SITE), ...Object.keys(AGENT_SITE), ...Object.keys(TOOL_SITE)])],
     think: ["关闭", "默认", "开启", "low", "medium", "high", "高", "极高", "最高", "max", "xhigh", "ultra", ""],
 };
@@ -172,6 +174,7 @@ export const famIcon = (fam, prefix = "/") => {
 };
 export const CHANNEL_ICON = {
     自部署: "selfhosted",
+    豆包工作: "doubaowork",
 };
 export const chanIcon = (channel, prefix = "/") => {
     const k = channel ? CHANNEL_ICON[channel] : undefined;
